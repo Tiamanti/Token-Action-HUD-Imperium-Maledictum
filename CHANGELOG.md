@@ -6,7 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
-## [Unreleased]
+## [1.4.0] — 2026-12-19
 
 ### Added
 - **Skipping the test dialog** — hold Alt while clicking a test to roll straight away. The new *Skip Test Dialogs* setting makes this the default, and Alt then opens the dialog.
