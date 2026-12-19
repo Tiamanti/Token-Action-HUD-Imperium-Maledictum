@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [Unreleased]
+
+### Fixed
+- **Familiars** — the HUD was empty for familiars since Imperium Maledictum 4.1.0, which made them an actor type of the system (`familiar`) instead of the Inquisition Guide module.
+
+---
+
 ## [1.3.0] — 2026-06-26
 
 ### Added

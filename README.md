@@ -73,9 +73,9 @@ Active conditions show a **Min** / **Maj** severity badge. Hover over any condit
 
 **Utility** — Roll Initiative and End Turn, same as for characters and NPCs.
 
-### Familiars (Inquisition Guide)
+### Familiars
 
-Familiars from the *Inquisition Guide* module (`impmal-inquisition.familiar` actor type) are treated as NPCs and receive the full NPC HUD: Characteristics, Skills, Talents & Traits, Combat, Psychic Powers, Inventory, Conditions, Rest & Recover, and Utility.
+Familiars are treated as NPCs and receive the full NPC HUD: Characteristics, Skills, Talents & Traits, Combat, Psychic Powers, Inventory, Conditions, Rest & Recover, and Utility.
 
 ### Multiple Tokens Selected
 

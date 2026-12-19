@@ -4,12 +4,15 @@ const COMBAT_ITEM_TYPES    = ['weapon', 'ammo']
 const INVENTORY_ITEM_TYPES = ['protection', 'forceField', 'equipment', 'augmetic', 'modification']
 const TALENT_ITEM_TYPES    = ['talent', 'trait', 'boonLiability']
 
+// Familiars were part of the Inquisition Guide module until impmal 4.1.0 added its own type.
+const CREATURE_TYPES       = ['character', 'npc', 'familiar', 'impmal-inquisition.familiar']
+
 export function createActionHandler (coreModule) {
     return class ActionHandlerImpmal extends coreModule.api.ActionHandler {
         async buildSystemActions (groupIds) {
             const { actor } = this
 
-            if (actor?.type === 'character' || actor?.type === 'npc' || actor?.type === 'impmal-inquisition.familiar') {
+            if (CREATURE_TYPES.includes(actor?.type)) {
                 await this.#buildCharacteristics(groupIds)
                 await this.#buildSkills(groupIds)
                 await this.#buildTalents(groupIds)
