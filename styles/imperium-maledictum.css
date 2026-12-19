@@ -14,5 +14,19 @@ button.tah-impmal-active .tah-button-text {
     color: rgba(210, 115, 45, 1);
 }
 
+.tah-info.tah-impmal-healthy {
+    color: #3b3;
+}
 
+.tah-info.tah-impmal-medium {
+    color: #bb0;
+}
 
+.tah-info.tah-impmal-danger {
+    color: #f33;
+}
+
+.tah-info.tah-impmal-death {
+    color: #bbb;
+    text-shadow: 0 0 4px #600, 0 0 8px #900, 0 0 10px #c00;
+}

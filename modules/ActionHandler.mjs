@@ -1,4 +1,5 @@
-import { tah } from './constants.mjs'
+import { constants, tah } from './constants.mjs'
+import { settings } from './settings.mjs'
 
 const COMBAT_ITEM_TYPES    = ['weapon', 'ammo']
 const INVENTORY_ITEM_TYPES = ['protection', 'forceField', 'equipment', 'augmetic', 'modification']
@@ -25,6 +26,7 @@ export function createActionHandler (coreModule) {
                 await this.#buildInventory(groupIds)
                 await this.#buildRestRecover(groupIds)
                 await this.#buildConditions(groupIds)
+                this.#showWounds()
             } else if (actor?.type === 'vehicle') {
                 await this.#buildVehicleCombatActions(groupIds)
                 await this.#buildVehicleWeapons(groupIds)
@@ -51,7 +53,8 @@ export function createActionHandler (coreModule) {
                     name: game.i18n.localize(charConfig[key]),
                     img: '',
                     onClick: async () => {
-                        for (const a of this.actors) await a.setupCharacteristicTest(key)
+                        const context = this.#testContext()
+                        for (const a of this.actors) await a.setupCharacteristicTest(key, foundry.utils.deepClone(context))
                     }
                 }))
             await this.addActions(actions, tah.groups.characteristic)
@@ -66,7 +69,8 @@ export function createActionHandler (coreModule) {
                     id: `skill_${key}`,
                     name: skillConfig[key] ?? key,
                     onClick: async () => {
-                        for (const a of this.actors) await a.setupSkillTest({ key })
+                        const context = this.#testContext()
+                        for (const a of this.actors) await a.setupSkillTest({ key }, foundry.utils.deepClone(context))
                     }
                 }))
             await this.addActions(actions, tah.groups.specialisation)
@@ -110,7 +114,7 @@ export function createActionHandler (coreModule) {
                     name: game.i18n.localize(charConfig[key]),
                     info1: { text: String(char.total) },
                     img: '',
-                    onClick: async () => actor.setupCharacteristicTest(key)
+                    onClick: async () => actor.setupCharacteristicTest(key, this.#testContext())
                 }))
             await this.addActions(actions, tah.groups.characteristic)
         }
@@ -160,7 +164,7 @@ export function createActionHandler (coreModule) {
                     info2,
                     hasContextMenu: true,
                     system: { actionType: 'weapon', isCharacter: false, isEquipped: item.system.isEquipped },
-                    onClick: async () => actor.setupWeaponTest(item.id)
+                    onClick: async () => actor.setupWeaponTest(item.id, this.#testContext())
                 }
             }
 
@@ -185,7 +189,7 @@ export function createActionHandler (coreModule) {
                 info3,
                 hasContextMenu: true,
                 system: { actionType: 'weapon', isCharacter: true, inLeft, inRight, isTwoHanded },
-                onClick: async () => actor.setupWeaponTest(item.id)
+                onClick: async () => actor.setupWeaponTest(item.id, this.#testContext())
             }
         }
 
@@ -218,7 +222,7 @@ export function createActionHandler (coreModule) {
                     id: `skill_${key}`,
                     name: skillName,
                     info1: { text: String(skill.total) },
-                    onClick: async () => actor.setupSkillTest({ key })
+                    onClick: async () => actor.setupSkillTest({ key }, this.#testContext())
                 })
 
                 const specs = [...(skill.specialisations ?? [])]
@@ -229,7 +233,7 @@ export function createActionHandler (coreModule) {
                         name: `${skillName} – ${spec.name}`,
                         info1: { text: String(spec.system.total) },
                         img: '',
-                        onClick: async () => actor.setupSkillTest({ itemId: spec.id })
+                        onClick: async () => actor.setupSkillTest({ itemId: spec.id }, this.#testContext())
                     })
                 }
             }
@@ -261,7 +265,7 @@ export function createActionHandler (coreModule) {
                 hasContextMenu: true,
                 system: { actionType: 'warpCharge' },
                 onClick: async () => {
-                    if (isOver) await actor.setupSkillTest({ key: 'psychic' }, { warp: actor.system.warp.state })
+                    if (isOver) await actor.setupSkillTest({ key: 'psychic' }, { ...this.#testContext(), warp: actor.system.warp.state })
                     else await actor.purge()
                 }
             }], tah.groups.warpCharge)
@@ -302,7 +306,7 @@ export function createActionHandler (coreModule) {
                 info3,
                 hasContextMenu: true,
                 system: { actionType: 'item' },
-                onClick: async () => actor.setupPowerTest(item.id)
+                onClick: async () => actor.setupPowerTest(item.id, this.#testContext())
             }
         }
 
@@ -312,7 +316,20 @@ export function createActionHandler (coreModule) {
                 .sort((a, b) => (a.name ?? '').localeCompare(b.name ?? ''))
             for (const item of items) {
                 if (!groupIds.includes(item.type)) continue
-                await this.addActions([this.#itemDisplayAction(item)], tah.groups[item.type])
+                const action = item.type === 'trait' && item.system.attack.enabled
+                    ? this.#attackTraitToAction(item)
+                    : this.#itemDisplayAction(item)
+                await this.addActions([action], tah.groups[item.type])
+            }
+        }
+
+        #attackTraitToAction (item) {
+            const { skillTotal, damage } = item.system.attackData
+            return {
+                ...this.#itemDisplayAction(item),
+                info1: { text: String(skillTotal) },
+                info2: { text: String(damage.value) },
+                onClick: async () => this.actor.setupTraitTest(item.id, this.#testContext())
             }
         }
 
@@ -441,7 +458,7 @@ export function createActionHandler (coreModule) {
                     if (!actor.system.actors.documents.length) {
                         return ui.notifications.warn(game.i18n.localize('tokenActionHud.impmal.warnings.noCrewForTest'))
                     }
-                    await actor.setupWeaponTest(item.uuid)
+                    await actor.setupWeaponTest(item.uuid, this.#testContext())
                 }
             }))
             await this.addActions(actions, tah.groups.weapon)
@@ -461,7 +478,37 @@ export function createActionHandler (coreModule) {
             await this.addActions(actions, tah.groups.trait)
         }
 
+        /** Wounds count up from 0 to the maximum. */
+        #showWounds () {
+            const { value, max } = this.actor.system.combat.wounds
+            const remaining = max > 0 ? 1 - value / max : 1
+            let cls = 'healthy'
+            if (remaining <= 0) cls = 'death'
+            else if (remaining <= 0.25) cls = 'danger'
+            else if (remaining <= 0.7) cls = 'medium'
+
+            this.addGroupInfo({
+                id: 'characteristics',
+                info: {
+                    info1: {
+                        class: `tah-impmal-${cls}`,
+                        text: `${value}/${max}`,
+                        title: game.i18n.localize('tokenActionHud.impmal.tooltips.wounds')
+                    }
+                }
+            })
+        }
+
         // --- Helpers ---
+
+        /** Test options for the modifier keys held: Alt reverses the dialog setting, Shift uses the chosen roll mode. */
+        #testContext () {
+            const setting = key => game.settings.get(constants.moduleId, key)
+            const context = {}
+            if (setting(settings.bypassDefault) !== !!this.isAlt) context.skipDialog = true
+            if (this.isShift) context.fields = { rollMode: setting(settings.shiftRollMode) }
+            return context
+        }
 
         #weaponInfo2 (item) {
             const dmg = item.system.damage?.value

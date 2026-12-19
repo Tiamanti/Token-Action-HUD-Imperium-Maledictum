@@ -8,6 +8,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+- **Skipping the test dialog** — hold Alt while clicking a test to roll straight away. The new *Skip Test Dialogs* setting makes this the default, and Alt then opens the dialog.
+- **Roll mode** — hold Shift while clicking a test to use another roll mode, blind unless changed in the settings.
+- **Attack traits** — traits with an attack show their skill total and damage, and clicking one rolls the attack.
+- **Wounds** — shown on the Characteristics tab, coloured by how close they are to the maximum.
+
 ### Fixed
 - **Psychic powers** — right-clicking a power now offers **Open Sheet**.
 - **Talents, traits and inventory** — clicking an item now posts it to the chat instead of opening its sheet.

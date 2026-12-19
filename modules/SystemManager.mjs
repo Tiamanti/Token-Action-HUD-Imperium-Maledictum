@@ -15,8 +15,8 @@ export function createSystemManager (coreModule, ActionHandlerImpmal, RollHandle
             return new RollHandlerImpmal()
         }
 
-        registerSettings (coreUpdate) {
-            registerSettings(coreUpdate)
+        registerSettings () {
+            registerSettings()
         }
 
         async registerDefaults () {

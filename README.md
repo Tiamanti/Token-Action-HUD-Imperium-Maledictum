@@ -13,14 +13,21 @@ A [Token Action HUD Core](https://github.com/Larkinabout/fvtt-token-action-hud-c
 
 ## Features
 
+### Rolling
+Hold a key while clicking anything that is tested:
+- **Alt** — roll straight away, without the test dialog. With the *Skip Test Dialogs* setting on, Alt opens the dialog instead.
+- **Shift** — use the roll mode chosen in the settings, blind by default.
+
+Purging warp charge always follows the system's own dialogs.
+
 ### Characteristics
-Click to open the test dialog for that characteristic. The current total is shown as a badge.
+Click to open the test dialog for that characteristic. The current total is shown as a badge. The tab shows the current and maximum Wounds.
 
 ### Skills
 All skills and their specialisations listed with current totals as badges. Click to roll.
 
 ### Talents & Traits
-Talents, traits, boons, and liabilities. Click to send to chat. Right-click → **Open Sheet** to open the item sheet. Hover to see the item description.
+Talents, traits, boons, and liabilities. Click to send to chat. Traits with an attack show skill total and damage as badges, and clicking them opens the attack test instead. Right-click → **Open Sheet** to open the item sheet. Hover to see the item description.
 
 ### Combat
 **Actions** — All available combat actions (Aim, Charge, Defend, etc.). The currently active action is highlighted. Click to select; click again to clear. Right-click → **Open Journal** to open the Actions rules journal.

@@ -47,6 +47,19 @@
         "rest6hMessage": "Rested for 6 hours and healed {wounds} Wound(s).",
         "restDayMessage": "Rested for an entire day and healed {wounds} Wound(s)."
       },
+      "settings": {
+        "bypassDefault": {
+          "name": "Skip Test Dialogs",
+          "hint": "Roll straight away when clicking a test in the HUD. Hold Alt to do the opposite of this setting."
+        },
+        "shiftRollMode": {
+          "name": "Roll Mode When Holding Shift",
+          "hint": "Tests clicked in the HUD while holding Shift use this roll mode."
+        }
+      },
+      "tooltips": {
+        "wounds": "Wounds"
+      },
       "warnings": {
         "noCrewForTest": "No crew or passengers — assign actors to the vehicle before rolling."
       },
