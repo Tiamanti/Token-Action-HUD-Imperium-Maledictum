@@ -8,6 +8,8 @@ try {
 } catch {
     modulePath = "./dist"
 }
+// Set by foundryvtt-test-framework, so that tests do not touch the local Foundry.
+modulePath = process.env.FOUNDRY_MODULE_OUT ?? modulePath
 const manifest = JSON.parse(fs.readFileSync("./module.json", "utf-8"))
 const moduleId = manifest.id
 

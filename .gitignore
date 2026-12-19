@@ -4,3 +4,6 @@ foundryconfig.json
 foundry-path.js
 foundry-path.mjs
 dist
+.env
+.foundry-test/
+test-results/
