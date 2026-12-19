@@ -151,7 +151,7 @@ Hooks.on('tokenActionHudCoreApiReady', async (coreModule) => {
 
         // Weapon + item — open item sheet
         // Ammo — load into compatible weapon (one item pushed per weapon, dynamic per hook call)
-        for (const weapon of hudManager.actor.items.filter(w => w.type === 'weapon')) {
+        for (const weapon of hudManager.actor?.itemTypes.weapon ?? []) {
             const weaponId = weapon.id
             items.push({
                 label: weapon.name,

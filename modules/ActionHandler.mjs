@@ -300,6 +300,8 @@ export function createActionHandler (coreModule) {
                 info1,
                 info2,
                 info3,
+                hasContextMenu: true,
+                system: { actionType: 'item' },
                 onClick: async () => actor.setupPowerTest(item.id)
             }
         }
@@ -504,10 +506,7 @@ export function createActionHandler (coreModule) {
                 ...this.#itemBase(item),
                 hasContextMenu: true,
                 system: { actionType: 'item' },
-                onClick: async () => {
-                    if (item.sendToChat) await item.sendToChat()
-                    else item.sheet.render(true)
-                }
+                onClick: async () => item.postItem()
             }
         }
 

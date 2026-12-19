@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [Unreleased]
+
+### Fixed
+- **Psychic powers** — right-clicking a power now offers **Open Sheet**.
+- **Talents, traits and inventory** — clicking an item now posts it to the chat instead of opening its sheet.
+- **Several tokens** — selecting more than one token no longer logs an error.
+
+---
+
 ## [1.3.1] — 2026-12-19
 
 ### Fixed
