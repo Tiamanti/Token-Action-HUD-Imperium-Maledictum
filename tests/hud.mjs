@@ -71,3 +71,14 @@ export async function resetMenu() {
     await game.tokenActionHud.close({ animate: false })
     game.tokenActionHud._rootListenersAttached = false
 }
+
+/** Do something while a modifier key is held, e.g. "Shift" or "Alt". */
+export async function holding(key, user, callback) {
+    await user.keyboard(`{${key}>}`)
+    try {
+        return await callback()
+    } finally {
+        await user.keyboard(`{/${key}}`)
+        game.keyboard.downKeys.clear()
+    }
+}
